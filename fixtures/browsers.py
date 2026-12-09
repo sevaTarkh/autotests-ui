@@ -2,7 +2,9 @@ import pytest
 
 
 from playwright.sync_api import Playwright, expect
+import os
 
+HEADLESS = os.getenv("CI") == "true"
 
 @pytest.fixture
 def chromium_page(playwright: Playwright):
