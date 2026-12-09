@@ -43,12 +43,16 @@ jobs:
           ref: gh-pages
           path: gh-pages
 
-      - name: Generate Allure Report with history
-        uses: simple-elf/allure-report-action@v1.7
+      - name: Install Allure
         if: always()
-        with:
-          allure_results: allure-results
-          allure_history: allure-history
+        run: npm install -g allure-commandline
+
+      - name: Generate Allure Report with history
+        if: always()
+        run: |
+          mkdir -p allure-results/history
+          cp -r gh-pages/history/* allure-results/history/ 2>/dev/null || true
+          allure generate allure-results -o allure-history --clean
 
       - name: Deploy report to GitHub Pages
         if: always() && github.ref == 'refs/heads/main'
